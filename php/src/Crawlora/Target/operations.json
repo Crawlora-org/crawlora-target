@@ -1,0 +1,535 @@
+{
+  "platform": "target",
+  "operationCount": 8,
+  "operationIds": [
+    "target-categories",
+    "target-category-products",
+    "target-filter-options",
+    "target-product",
+    "target-questions",
+    "target-reviews",
+    "target-search",
+    "target-stores"
+  ],
+  "methods": {
+    "categories": "target-categories",
+    "category_products": "target-category-products",
+    "filter_options": "target-filter-options",
+    "product": "target-product",
+    "questions": "target-questions",
+    "reviews": "target-reviews",
+    "search": "target-search",
+    "stores": "target-stores"
+  },
+  "operations": {
+    "target-categories": {
+      "id": "target-categories",
+      "method": "GET",
+      "path": "/target/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-category-products": {
+      "id": "target-category-products",
+      "method": "GET",
+      "path": "/target/category-products",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "featured",
+            "price-low",
+            "price-high",
+            "rating",
+            "bestselling",
+            "newest"
+          ]
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Target category id",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "string",
+          "x-example": "5q0ga"
+        },
+        {
+          "default": 1,
+          "description": "One-based page (1-50)",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "featured",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "featured",
+            "price-low",
+            "price-high",
+            "rating",
+            "bestselling",
+            "newest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 2885,
+          "description": "Target store id used for pricing",
+          "in": "query",
+          "minimum": 1,
+          "name": "store_id",
+          "type": "integer"
+        },
+        {
+          "description": "Comma-separated Target filter option ids",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string",
+          "x-example": "5tdv1,fwtfr"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-filter-options": {
+      "id": "target-filter-options",
+      "method": "GET",
+      "path": "/target/filter-options",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product search query; mutually exclusive with category_id",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "coffee"
+        },
+        {
+          "description": "Target category id; mutually exclusive with q",
+          "in": "query",
+          "name": "category_id",
+          "type": "string",
+          "x-example": "5q0ga"
+        },
+        {
+          "default": 2885,
+          "description": "Target store id used for pricing",
+          "in": "query",
+          "minimum": 1,
+          "name": "store_id",
+          "type": "integer"
+        },
+        {
+          "description": "Comma-separated selected Target filter option ids",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string",
+          "x-example": "5tdv1,fwtfr"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-product": {
+      "id": "target-product",
+      "method": "GET",
+      "path": "/target/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcin",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Target item id (TCIN)",
+          "in": "query",
+          "name": "tcin",
+          "required": true,
+          "type": "string",
+          "x-example": "12954151"
+        },
+        {
+          "default": 2885,
+          "description": "Target store id used for pricing and availability",
+          "in": "query",
+          "minimum": 1,
+          "name": "store_id",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-questions": {
+      "id": "target-questions",
+      "method": "GET",
+      "path": "/target/questions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcin",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Target item id",
+          "in": "query",
+          "name": "tcin",
+          "required": true,
+          "type": "string",
+          "x-example": "91940750"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Questions per page",
+          "in": "query",
+          "maximum": 25,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-reviews": {
+      "id": "target-reviews",
+      "method": "GET",
+      "path": "/target/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcin",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Target item id",
+          "in": "query",
+          "name": "tcin",
+          "required": true,
+          "type": "string",
+          "x-example": "91940750"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Reviews per page",
+          "in": "query",
+          "maximum": 25,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-search": {
+      "id": "target-search",
+      "method": "GET",
+      "path": "/target/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "featured",
+            "price-low",
+            "price-high",
+            "rating",
+            "bestselling",
+            "newest"
+          ]
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "filter_ids",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "coffee"
+        },
+        {
+          "default": 1,
+          "description": "One-based page (1-50)",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "relevance",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "featured",
+            "price-low",
+            "price-high",
+            "rating",
+            "bestselling",
+            "newest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 2885,
+          "description": "Target store id used for pricing",
+          "in": "query",
+          "minimum": 1,
+          "name": "store_id",
+          "type": "integer"
+        },
+        {
+          "description": "Comma-separated Target filter option ids",
+          "in": "query",
+          "name": "filter_ids",
+          "type": "string",
+          "x-example": "5tdv1,fwtfr"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "target-stores": {
+      "id": "target-stores",
+      "method": "GET",
+      "path": "/target/stores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "within",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "ZIP code, city/state, or latitude,longitude",
+          "in": "query",
+          "name": "place",
+          "required": true,
+          "type": "string",
+          "x-example": "95014"
+        },
+        {
+          "default": 20,
+          "description": "Maximum stores to return (1-20)",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Search radius in miles (1-5000)",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "within",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

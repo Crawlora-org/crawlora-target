@@ -1,0 +1,1608 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "target.Answer": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this answer the typed fields do not model.",
+          "type": "object"
+        },
+        "helpful": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "submitted_at": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.Availability": {
+      "properties": {
+        "backup_store": {
+          "type": "boolean"
+        },
+        "primary_store": {
+          "type": "boolean"
+        },
+        "scheduled_delivery": {
+          "type": "boolean"
+        },
+        "shipping": {
+          "type": "boolean"
+        },
+        "sold_out": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "target.Breadcrumb": {
+      "properties": {
+        "id": {
+          "example": "4yi5p",
+          "type": "string"
+        },
+        "name": {
+          "example": "Coffee",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/target.Category"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 29,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "group_count": {
+          "example": 16,
+          "type": "integer"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/target.CategoryGroup"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.Category": {
+      "properties": {
+        "id": {
+          "example": "5xt1a",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Grocery",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.target.com/c/grocery/-/N-5xt1a",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.CategoryGroup": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/target.Category"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Grocery",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.CategoryProductsResponse": {
+      "properties": {
+        "applied_filter_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "example": "5q0ga",
+          "type": "string"
+        },
+        "count": {
+          "example": 24,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filter_groups": {
+          "items": {
+            "$ref": "#/definitions/target.FilterGroup"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 24,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/target.ProductSummary"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "example": "featured",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": 2885,
+          "type": "integer"
+        },
+        "total": {
+          "example": 4158,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 50,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.FilterGroup": {
+      "properties": {
+        "display_name": {
+          "description": "Name of the filter group as Target shows it, such as `Deals`.",
+          "example": "Deals",
+          "type": "string"
+        },
+        "expanded": {
+          "description": "Whether Target shows the group expanded.",
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this filter group the typed fields do not model.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Target filter group id, such as `d_deals`.",
+          "example": "d_deals",
+          "type": "string"
+        },
+        "options": {
+          "description": "Filter options in the group.",
+          "items": {
+            "$ref": "#/definitions/target.FilterOption"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Kind of control Target uses for the group, such as `checkbox`.",
+          "example": "checkbox",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.FilterOption": {
+      "properties": {
+        "display_name": {
+          "description": "Label of the option as Target shows it, such as `Clearance`.",
+          "example": "Clearance",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this filter option the typed fields do not model.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Target filter option id, such as `5tdv1`.",
+          "example": "5tdv1",
+          "type": "string"
+        },
+        "selected": {
+          "description": "Whether the option is currently applied.",
+          "type": "boolean"
+        },
+        "url": {
+          "description": "Filter reference for the option, such as `d_deals:clearance`.",
+          "example": "d_deals:clearance",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value of the option, such as `clearance`.",
+          "example": "clearance",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.FilterOptionsResponse": {
+      "properties": {
+        "applied_filter_ids": {
+          "description": "Ids of the filter options currently applied.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "description": "Target category id the filters are for. Omitted when filters were requested by search query.",
+          "example": "5q0ga",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of filter groups returned.",
+          "example": 7,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "type": "string"
+        },
+        "filter_groups": {
+          "description": "Filter groups and their options for the current result set.",
+          "items": {
+            "$ref": "#/definitions/target.FilterGroup"
+          },
+          "type": "array"
+        },
+        "query": {
+          "description": "Search query the filters are for. Omitted when filters were requested by category.",
+          "example": "coffee",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "store_id": {
+          "description": "Target store id the results are for.",
+          "example": 2885,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Number of products in the current result set.",
+          "example": 4158,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.Price": {
+      "properties": {
+        "current": {
+          "example": 12.79,
+          "type": "number"
+        },
+        "formatted": {
+          "example": "$12.79",
+          "type": "string"
+        },
+        "regular": {
+          "example": 12.79,
+          "type": "number"
+        },
+        "store_id": {
+          "example": 2885,
+          "type": "integer"
+        },
+        "unit_formatted": {
+          "example": "$1.07/ounce",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.Product": {
+      "properties": {
+        "availability": {
+          "$ref": "#/definitions/target.Availability"
+        },
+        "brand": {
+          "example": "Starbucks",
+          "type": "string"
+        },
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/definitions/target.Breadcrumb"
+          },
+          "type": "array"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "example": "Ground Coffee",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "x2hqv",
+          "type": "string"
+        },
+        "container_extras": {
+          "description": "ContainerExtras carries the keys of the enclosing parent product (when\nthis product is one of its variations) that the typed fields do not model.",
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "dpci": {
+          "example": "231-10-1932",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream product key this summary does not model (item\nattributes, fulfillment, promotions, variation data, ...).",
+          "type": "object"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "item_type": {
+          "example": "Coffee",
+          "type": "string"
+        },
+        "parent_category_id": {
+          "example": "4yi5p",
+          "type": "string"
+        },
+        "parent_tcin": {
+          "example": "89169599",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/target.Price"
+        },
+        "primary_image_url": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/target.Rating"
+        },
+        "specifications": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tcin": {
+          "example": "12954151",
+          "type": "string"
+        },
+        "title": {
+          "example": "Starbucks Pike Place Roast Medium Ground Coffee - 12oz",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.ProductResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/definitions/target.Product"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": 2885,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.ProductSummary": {
+      "properties": {
+        "brand": {
+          "example": "Starbucks",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "x2hqv",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream product key this summary does not model (item\nattributes, fulfillment, promotions, variation data, ...).",
+          "type": "object"
+        },
+        "parent_category_id": {
+          "example": "4yi5p",
+          "type": "string"
+        },
+        "parent_tcin": {
+          "example": "89169599",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/target.Price"
+        },
+        "primary_image_url": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/target.Rating"
+        },
+        "tcin": {
+          "example": "12954151",
+          "type": "string"
+        },
+        "title": {
+          "example": "Starbucks Pike Place Roast Medium Ground Coffee - 12oz",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.Question": {
+      "properties": {
+        "answers": {
+          "items": {
+            "$ref": "#/definitions/target.Answer"
+          },
+          "type": "array"
+        },
+        "author": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this question the typed fields do not model.",
+          "type": "object"
+        },
+        "helpful": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "submitted_at": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.QuestionsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/definitions/target.Question"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tcin": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.Rating": {
+      "properties": {
+        "average": {
+          "example": 4.51,
+          "type": "number"
+        },
+        "rating_count": {
+          "example": 1586,
+          "type": "integer"
+        },
+        "review_count": {
+          "example": 1076,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.Review": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this review the typed fields do not model\n(photos, badges, contributions, client responses, ...).",
+          "type": "object"
+        },
+        "helpful": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "submitted_at": {
+          "type": "string"
+        },
+        "syndicated": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "target.ReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/target.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tcin": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.SearchResponse": {
+      "properties": {
+        "applied_filter_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 24,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filter_groups": {
+          "items": {
+            "$ref": "#/definitions/target.FilterGroup"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 24,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/target.ProductSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "coffee",
+          "type": "string"
+        },
+        "sort": {
+          "example": "relevance",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": 2885,
+          "type": "integer"
+        },
+        "total": {
+          "example": 20939,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 50,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "target.Store": {
+      "properties": {
+        "address_line1": {
+          "example": "20745 Stevens Creek Blvd",
+          "type": "string"
+        },
+        "city": {
+          "example": "Cupertino",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "distance_miles": {
+          "example": 2.62,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this store the typed fields do not model.",
+          "type": "object"
+        },
+        "hours": {
+          "items": {
+            "$ref": "#/definitions/target.StoreHoursDay"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Cupertino De Anza Blvd",
+          "type": "string"
+        },
+        "phone": {
+          "example": "408-725-2651",
+          "type": "string"
+        },
+        "postal_code": {
+          "example": "95014-2123",
+          "type": "string"
+        },
+        "services": {
+          "description": "Services is Target's own service/amenity label list for this store\n(e.g. \"Starbucks Cafe\", \"Drive Up\", \"Wine, Beer & Spirits Available\"),\npassed through as-is rather than translated to a fixed vocabulary.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "state": {
+          "example": "CA",
+          "type": "string"
+        },
+        "status": {
+          "example": "Open",
+          "type": "string"
+        },
+        "store_id": {
+          "example": "323",
+          "type": "string"
+        },
+        "time_zone": {
+          "example": "PST",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.StoreHoursDay": {
+      "properties": {
+        "close_time": {
+          "example": "23:00:00",
+          "type": "string"
+        },
+        "date": {
+          "example": "2026-09-15",
+          "type": "string"
+        },
+        "day_name": {
+          "example": "Tuesday",
+          "type": "string"
+        },
+        "is_open": {
+          "type": "boolean"
+        },
+        "open_time": {
+          "example": "07:00:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.StoresResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "place": {
+          "example": "95014",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stores": {
+          "items": {
+            "$ref": "#/definitions/target.Store"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "target.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.categoryProductsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.CategoryProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.filterOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.FilterOptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.questionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.QuestionsResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.ReviewsResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "target.storesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/target.StoresResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/target/categories": {
+      "get": {
+        "description": "Lists Target's top-level category menu in `categories`, plus the grouped shop-all directory in `groups`. Each category has an `id` (the one used by `/target/category-products`), name, canonical URL and, when Target supplies one, an image URL. The response also gives `count` and `group_count`. Takes no parameters.",
+        "operationId": "target-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List all Target categories",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/category-products": {
+      "get": {
+        "description": "Returns paginated products for any category id from target-categories. Each response also contains every available dynamic filter group and option. Pass selected option ids through filter_ids as a comma-separated list. The sort enum accepts `relevance`, `featured`, `price-low`, `price-high`, `rating`, `bestselling`, and `newest`.",
+        "operationId": "target-category-products",
+        "parameters": [
+          {
+            "description": "Target category id",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "5q0ga"
+          },
+          {
+            "default": 1,
+            "description": "One-based page (1-50)",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "featured",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "featured",
+              "price-low",
+              "price-high",
+              "rating",
+              "bestselling",
+              "newest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 2885,
+            "description": "Target store id used for pricing",
+            "in": "query",
+            "minimum": 1,
+            "name": "store_id",
+            "type": "integer"
+          },
+          {
+            "description": "Comma-separated Target filter option ids",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string",
+            "x-example": "5tdv1,fwtfr"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.categoryProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Target category products",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/filter-options": {
+      "get": {
+        "description": "Returns every dynamic filter group and option for either a product query or category. Provide exactly one of q or category_id. Pass currently selected option ids through filter_ids to obtain the remaining context-aware options.",
+        "operationId": "target-filter-options",
+        "parameters": [
+          {
+            "description": "Product search query; mutually exclusive with category_id",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "coffee"
+          },
+          {
+            "description": "Target category id; mutually exclusive with q",
+            "in": "query",
+            "name": "category_id",
+            "type": "string",
+            "x-example": "5q0ga"
+          },
+          {
+            "default": 2885,
+            "description": "Target store id used for pricing",
+            "in": "query",
+            "minimum": 1,
+            "name": "store_id",
+            "type": "integer"
+          },
+          {
+            "description": "Comma-separated selected Target filter option ids",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string",
+            "x-example": "5tdv1,fwtfr"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.filterOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Target filter options",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns product details for one Target item, including product content, images, price, rating, category, and availability flags for the selected store.",
+        "operationId": "target-product",
+        "parameters": [
+          {
+            "description": "Numeric Target item id (TCIN)",
+            "in": "query",
+            "name": "tcin",
+            "required": true,
+            "type": "string",
+            "x-example": "12954151"
+          },
+          {
+            "default": 2885,
+            "description": "Target store id used for pricing and availability",
+            "in": "query",
+            "minimum": 1,
+            "name": "store_id",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Target product",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/questions": {
+      "get": {
+        "description": "Lists customer questions for a Target item given by its numeric `tcin`, each with its text, author, submission time, helpful votes and nested answers. `page` is zero-based and `per_page` runs 1 to 25. The response gives `total_pages` and `count` for paging.",
+        "operationId": "target-questions",
+        "parameters": [
+          {
+            "description": "Numeric Target item id",
+            "in": "query",
+            "name": "tcin",
+            "required": true,
+            "type": "string",
+            "x-example": "91940750"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Questions per page",
+            "in": "query",
+            "maximum": 25,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.questionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Target product questions and answers",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/reviews": {
+      "get": {
+        "description": "Lists written reviews for a Target item given by its numeric `tcin`. Each review has its rating, title, text, author, submission time, helpful votes, and verified and syndicated flags. `page` is zero-based and stops at 50; `per_page` runs 1 to 25. The response gives `total` and `total_pages`.",
+        "operationId": "target-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Target item id",
+            "in": "query",
+            "name": "tcin",
+            "required": true,
+            "type": "string",
+            "x-example": "91940750"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Reviews per page",
+            "in": "query",
+            "maximum": 25,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Target product reviews",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Target products and returns products plus every filter group and option available for the current result set. Pass option ids back through filter_ids as a comma-separated list. A zero total with an empty products list is a valid no-results response. The sort enum accepts `relevance`, `featured`, `price-low`, `price-high`, `rating`, `bestselling`, and `newest`.",
+        "operationId": "target-search",
+        "parameters": [
+          {
+            "description": "Product search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "coffee"
+          },
+          {
+            "default": 1,
+            "description": "One-based page (1-50)",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "relevance",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "featured",
+              "price-low",
+              "price-high",
+              "rating",
+              "bestselling",
+              "newest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 2885,
+            "description": "Target store id used for pricing",
+            "in": "query",
+            "minimum": 1,
+            "name": "store_id",
+            "type": "integer"
+          },
+          {
+            "description": "Comma-separated Target filter option ids",
+            "in": "query",
+            "name": "filter_ids",
+            "type": "string",
+            "x-example": "5tdv1,fwtfr"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Target products",
+        "tags": [
+          "target"
+        ]
+      }
+    },
+    "/target/stores": {
+      "get": {
+        "description": "Returns Target's physical stores near a ZIP code, a free-text \"city, state\", or a \"latitude,longitude\" pair, including each store's store_id, status, distance, phone, address, service list, time zone, and two weeks of daily opening hours. Use the returned store_id values with the store_id parameter on target-search, target-category-products, target-filter-options, and target-product.",
+        "operationId": "target-stores",
+        "parameters": [
+          {
+            "description": "ZIP code, city/state, or latitude,longitude",
+            "in": "query",
+            "name": "place",
+            "required": true,
+            "type": "string",
+            "x-example": "95014"
+          },
+          {
+            "default": 20,
+            "description": "Maximum stores to return (1-20)",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Search radius in miles (1-5000)",
+            "in": "query",
+            "maximum": 5000,
+            "minimum": 1,
+            "name": "within",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/target.storesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find Target stores near a location",
+        "tags": [
+          "target"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "target"
+    }
+  ]
+}
